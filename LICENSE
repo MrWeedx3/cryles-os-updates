@@ -1,0 +1,17 @@
+Cryles OS
+Copyright (c) 2026 MrWeedx3. Alle Rechte vorbehalten. / All rights reserved.
+
+DE: Weitergabe, Verkauf und Veröffentlichung geänderter Fassungen sind ohne
+schriftliche Erlaubnis nicht gestattet. Ausgenommen sind die unten genannten Teile.
+
+EN: Redistribution, sale and publication of modified versions are not permitted
+without written permission. This does not apply to the parts named below.
+
+Teile auf Basis von LuCI (OpenWrt) / Parts based on LuCI (OpenWrt):
+Kopf, Fußzeile, Anmeldeseite und Menü / header, footer, login page and menu
+(template/themes/klar/*.ut, menu-klar.js) stehen unter der Apache License 2.0,
+siehe LICENSE-Apache-2.0. / are licensed under the Apache License 2.0,
+see LICENSE-Apache-2.0. Sie wurden für Cryles OS geändert. / They were modified for Cryles OS.
+
+Cryles OS ist kein Produkt des OpenWrt-Projekts und wird nicht von ihm unterstützt.
+Cryles OS is not affiliated with or endorsed by the OpenWrt project.
