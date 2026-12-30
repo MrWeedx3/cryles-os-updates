@@ -1,3 +1,3 @@
-version=0.28.0
-file=cryles-os-0.28.0.tar.gz
-sha256=40ed8013e1618d62423811034e7d055a4c58ed5af7f5357aa8e2307ded032703
+version=0.28.1
+file=cryles-os-0.28.1.tar.gz
+sha256=96b6268666a7d583f1f2bc30b33382a25a8282a42c161f17beaccee7528c8172
