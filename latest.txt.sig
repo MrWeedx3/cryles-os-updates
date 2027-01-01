@@ -1,2 +1,2 @@
-untrusted comment: signed by key bc0487ef0388ddaf
-RWS8BIfvA4jdr0VP5DmYgv1vWhr6D+ZIqv+/xpYXDCdrofMU7UDGVSHsZ9RyDwr5opq4Ty0rsi6JNkBmhcQEGL+HY/Bk4Bn+RAw=
+untrusted comment: verify with update.pub
+RWS8BIfvA4jdryDfZpteThusDfXs1KlKsuHi1u8h5GLcyA/HXzyWxY2oy4qkeEIjmAeOh66PxxTnVjDJtPX9Pr1TvtlX4B8rYwE=
