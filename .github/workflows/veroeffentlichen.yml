@@ -1,0 +1,36 @@
+# Unterschreibt eine neue cryles-os-VERSION.tar.gz auf main und macht sie für die Router sichtbar.
+# Solange latest.txt nicht neu unterschrieben ist, bieten die Router die neue Datei nicht an.
+name: Update veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths: ['cryles-os-*.tar.gz']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: veroeffentlichen
+jobs:
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Stand holen
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone -q --depth 1 --branch main "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" .
+      - name: Werkzeug zum Unterschreiben
+        run: sudo apt-get update -q && sudo apt-get install -yq signify-openbsd
+      - name: Neue Version prüfen
+        run: .github/veroeffentlichen.sh pruefen
+      - name: Unterschreiben
+        env:
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+        run: .github/veroeffentlichen.sh unterschreiben
+      - name: Hochladen
+        run: |
+          git add latest.txt latest.txt.sig
+          if git diff --cached --quiet; then echo "Nichts Neues zu veröffentlichen."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Cryles OS $(sed -n 's/^version=//p' latest.txt) veröffentlicht"
+          git push -q origin HEAD:main
