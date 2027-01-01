@@ -35,9 +35,19 @@ pruefen)
 	echo "$F ist in Ordnung (bisher veröffentlicht: $ALT)."
 	;;
 unterschreiben)
-	# Vom Inhalt der Schlüsseldatei zählt nur die Zeile mit dem Schlüssel. So schadet es nicht, wenn beim Einfügen Umbrüche verloren gehen.
-	K=$(printf '%s' "${UPDATE_KEY:-}" | tr -d '\r' | grep -oE 'RW[A-Za-z0-9+/]{137}=' | head -1) || true
-	[ -n "$K" ] || die "Das Secret UPDATE_KEY fehlt oder ist keine vollständige Schlüsseldatei (update.sec)"
+	# Vom Inhalt der Schlüsseldatei zählt nur der Schlüssel selbst (104 Byte, beginnt immer mit RWRCSw).
+	# Leerzeichen, Umbrüche und ein fehlendes = am Ende entstehen leicht beim Einfügen am Handy und schaden nicht.
+	R=$(printf '%s' "${UPDATE_KEY:-}" | LC_ALL=C tr -cd 'A-Za-z0-9+/=:')
+	K=$(grep -oE 'RWRCSw[A-Za-z0-9+/]{133}' <<<"$R" | head -1) || true
+	if [ -z "$K" ]; then
+		[ -n "$R" ] || die "Das Secret UPDATE_KEY fehlt oder ist leer"
+		case "$R" in
+		*RWRCSw*) die "Der Schlüssel in UPDATE_KEY ist unvollständig, am Ende fehlen Zeichen";;
+		*"${PUB:0:20}"*) die "In UPDATE_KEY steht der öffentliche Schlüssel (update.pub), gebraucht wird der geheime (update.sec)";;
+		*) die "In UPDATE_KEY steht kein Update-Schlüssel, die lange Zeile beginnt mit RWRCSw";;
+		esac
+	fi
+	K="$K="
 	printf 'untrusted comment: Cryles OS Updates\n%s\n' "$K" > "$T/update.sec"
 	printf 'untrusted comment: Cryles OS Updates\n%s\n' "$PUB" > "$T/update.pub"
 	if [ -n "$NEUER" ]; then
